@@ -1,0 +1,115 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    /* Dark navy theme - always dark */
+    --background: 0.085 0.022 253;
+    --foreground: 0.94 0.018 253;
+    --card: 0.13 0.028 253;
+    --card-foreground: 0.94 0.018 253;
+    --popover: 0.13 0.028 253;
+    --popover-foreground: 0.94 0.018 253;
+    --primary: 0.62 0.19 253;
+    --primary-foreground: 0.985 0 0;
+    --secondary: 0.18 0.035 253;
+    --secondary-foreground: 0.94 0.018 253;
+    --muted: 0.18 0.035 253;
+    --muted-foreground: 0.65 0.02 230;
+    --accent: 0.72 0.16 215;
+    --accent-foreground: 0.08 0.022 253;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.22 0.038 253;
+    --input: 0.18 0.035 253;
+    --ring: 0.62 0.19 253;
+    --chart-1: 0.62 0.19 253;
+    --chart-2: 0.72 0.16 215;
+    --chart-3: 0.769 0.188 70.08;
+    --chart-4: 0.627 0.265 303.9;
+    --chart-5: 0.645 0.246 16.439;
+    --sidebar: 0.11 0.025 253;
+    --sidebar-foreground: 0.94 0.018 253;
+    --sidebar-primary: 0.62 0.19 253;
+    --sidebar-primary-foreground: 0.985 0 0;
+    --sidebar-accent: 0.18 0.035 253;
+    --sidebar-accent-foreground: 0.94 0.018 253;
+    --sidebar-border: 0.22 0.038 253;
+    --sidebar-ring: 0.62 0.19 253;
+    /* Custom tokens */
+    --brand-blue: 0.62 0.19 253;
+    --brand-cyan: 0.72 0.16 215;
+    --nav-bg: 0.085 0.022 253 / 85%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    background: radial-gradient(
+        ellipse 80% 60% at 50% -20%,
+        oklch(0.2 0.06 253 / 40%),
+        transparent
+      ),
+      linear-gradient(
+        180deg,
+        oklch(0.08 0.022 253) 0%,
+        oklch(0.085 0.022 253) 100%
+      );
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .glow-blue {
+    box-shadow: 0 0 40px oklch(0.62 0.19 253 / 20%), 0 0 80px
+      oklch(0.62 0.19 253 / 10%);
+  }
+  .glow-blue-sm {
+    box-shadow: 0 0 20px oklch(0.62 0.19 253 / 25%);
+  }
+  .text-gradient {
+    background: linear-gradient(
+      135deg,
+      oklch(0.94 0.018 253) 0%,
+      oklch(0.72 0.16 215) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .card-surface {
+    background: linear-gradient(
+      145deg,
+      oklch(0.14 0.03 253),
+      oklch(0.12 0.025 253)
+    );
+    border: 1px solid oklch(0.22 0.038 253);
+  }
+  .card-hover {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s
+      ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-3px) scale(1.01);
+    border-color: oklch(0.35 0.08 253);
+    box-shadow: 0 8px 32px oklch(0.62 0.19 253 / 15%);
+  }
+  .progress-glow {
+    box-shadow: 0 0 8px oklch(0.62 0.19 253 / 60%);
+  }
+  .nav-blur {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+}
